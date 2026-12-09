@@ -4,9 +4,9 @@ $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $env:JLPT_LEVEL = 'N5'; $env:JLPT_ROOT = $root; Remove-Item Env:JLPT_OUT -ErrorAction SilentlyContinue
 Push-Location "$env:USERPROFILE\Downloads\jlptn3\tool"
-dotnet run -- $No
+dotnet run --no-build -- $No
 if ($LASTEXITCODE -ne 0) { Pop-Location; throw "build failed" }
-dotnet run -- --expl
+dotnet run --no-build -- --expl
 if ($LASTEXITCODE -ne 0) { Pop-Location; throw "expl failed" }
 Pop-Location
 $n = [int]$No
