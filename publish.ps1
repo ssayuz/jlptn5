@@ -6,7 +6,7 @@ $env:JLPT_LEVEL = 'N5'; $env:JLPT_ROOT = $root; Remove-Item Env:JLPT_OUT -ErrorA
 Push-Location "$env:USERPROFILE\Downloads\jlptn3\tool"
 dotnet run -- $No
 if ($LASTEXITCODE -ne 0) { Pop-Location; throw "build failed" }
-dotnet run -- $No --expl
+dotnet run -- --expl
 if ($LASTEXITCODE -ne 0) { Pop-Location; throw "expl failed" }
 Pop-Location
 $n = [int]$No
